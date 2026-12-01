@@ -54,6 +54,15 @@ def get_document_by_id(document_id: int) -> Document | None:
         return session.get(Document, document_id)
 
 
+def get_documents_by_ids(document_ids: list[int]) -> dict[int, Document]:
+
+    with SessionLocal() as session:
+        documents = session.scalars(select(Document).where(Document.id.in_(document_ids))).all()
+
+        return {document.id: document for document in documents}
+
+
+
 def get_document_by_url(url: str) -> Document | None:
 
     with SessionLocal() as session:

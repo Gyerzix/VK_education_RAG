@@ -57,7 +57,8 @@ def search_chunks(query: str, top_k: int = 5) -> list[dict]:
             "document_id": results["metadatas"][0][i]["document_id"],
             "chunk_index": results["metadatas"][0][i]["chunk_index"],
             "text": results["documents"][0][i],
-            "distance": results["distances"][0][i]
+            # "distance": results["distances"][0][i],
+            "similarity": 1 - results["distances"][0][i]
         })
 
     return search_results

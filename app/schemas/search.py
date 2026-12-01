@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-
+from datetime import datetime
 
 class SearchRequest(BaseModel):
     query: str
@@ -11,7 +11,11 @@ class SearchResult(BaseModel):
     document_id: int
     chunk_index: int
     text: str
-    distance: float
+    # distance: float
+    similarity: float
+    title: str
+    url: str
+    created_at: datetime
 
 
 class SearchResponse(BaseModel):
